@@ -18,6 +18,11 @@ name: Desktop release
 on:
   push:
     tags: ['desktop-v*']
+  # 改了桌面端的 PR：只打包（确认 Windows 上编得过），不发布
+  pull_request:
+    paths:
+      - 'packages/desktop/**'
+      - '.github/workflows/desktop-release.yml'
   workflow_dispatch:
     inputs:
       publish:
